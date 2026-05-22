@@ -1051,12 +1051,28 @@ function pinClear(){
   [1,2,3,4].forEach(i=>document.getElementById(`pin${i}`).value='');
 }
 async function checkPin(){
-  const saved=await db.ref('config/adminPin').once('value');
-  const correct=saved.val()||'0000';
-  if(pinValue===correct){
-    loadAdminView();
-  }else{
-    showToast('PIN이 틀렸습니다');
+  try {
+    if(!db){
+      showToast('Firebase 연결 오류! 페이지 새로고침 해주세요');
+      pinClear();
+      return;
+    }
+    
+    const saved=await db.ref('config/adminPin').once('value');
+    const correct=saved.val()||'0000';
+    
+    console.log('입력한 PIN:', pinValue);
+    console.log('저장된 PIN:', correct);
+    
+    if(pinValue===correct){
+      loadAdminView();
+    }else{
+      showToast(`PIN이 틀렸습니다 (입력: ${pinValue}, 정답: ${correct})`);
+      pinClear();
+    }
+  } catch(err) {
+    console.error('PIN 체크 에러:', err);
+    showToast('PIN 확인 중 오류 발생: ' + err.message);
     pinClear();
   }
 }
