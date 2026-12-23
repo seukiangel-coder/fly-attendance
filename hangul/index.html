@@ -1802,7 +1802,11 @@ $('clr').onclick=()=>{
 const ro=new ResizeObserver(fit);ro.observe($('word'));
 render();
 addEventListener('contextmenu',e=>e.preventDefault()); // 길게 눌러도 메뉴가 뜨지 않게
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{}); // 인터넷 없이도 열리게
+if('serviceWorker' in navigator){ // 인터넷 없이도 열리게. 새 버전을 받으면, 쓰던 글자가 없을 때 바로 바꾼다
+  const had=!!navigator.serviceWorker.controller;let once=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!once&&!W.length){once=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+}
 }
 </script>
 </body>
