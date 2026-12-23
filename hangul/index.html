@@ -11,19 +11,41 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="소리 블록">
 <style>
-:root{color-scheme:light;--red:#e5391f;--blue:#1b5be0;--yel:#ffe100;--amb:#f5a300;--ink:#17181c;--soft:#ececee;--gap:clamp(4px,1vmin,10px)}
+:root{color-scheme:light;--ink:#17181c;--soft:#ececee;--gap:clamp(4px,1cqmin,10px);--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
+/* 색: 판(p) 버튼(t) 버튼 글자(k) 눌린 버튼(o) 눌린 글자(ok) 쓴 글자(l). r 자음, b 모음, y 받침 */
+:root{--rp:#e5391f;--rt:#ce331c;--rk:#fff;--ro:#fff;--rok:#e5391f;--rl:#e5391f;--bp:#1b5be0;--bt:#1852ca;--bk:#fff;--bo:#fff;--bok:#1b5be0;--bl:#1b5be0;--yp:#ffe100;--yt:#ffce00;--yk:#17181c;--yo:#fff;--yok:#f5a300;--yl:#f5a300}
+/* 파스텔 미리보기: 주소 끝에 #p1 #p2 #p3 */
+:root.p1{--rp:#ffd3d6;--rt:#ffbcc2;--rk:#b3283f;--ro:#e8566c;--rok:#fff;--rl:#e8566c;--bp:#cfe3ff;--bt:#b4d2ff;--bk:#2350a8;--bo:#4f86e0;--bok:#fff;--bl:#4f86e0;--yp:#fff3b0;--yt:#ffe884;--yk:#7a5a00;--yo:#f0b400;--yok:#fff;--yl:#f0b400}
+:root.p2{--rp:#ffb5a3;--rt:#ffa08b;--rk:#17181c;--ro:#fff;--rok:#17181c;--rl:#ff8268;--bp:#a8d5f7;--bt:#8fc7f2;--bk:#17181c;--bo:#fff;--bok:#17181c;--bl:#4fa6e8;--yp:#ffea85;--yt:#ffdf55;--yk:#17181c;--yo:#fff;--yok:#17181c;--yl:#f2b600}
+:root.p3{--rp:#ffc2bb;--rt:#fff;--rk:#e5391f;--ro:#e5391f;--rok:#fff;--rl:#e5391f;--bp:#b9d3ff;--bt:#fff;--bk:#1b5be0;--bo:#1b5be0;--bok:#fff;--bl:#1b5be0;--yp:#ffee8c;--yt:#fff;--yk:#17181c;--yo:#f5a300;--yok:#fff;--yl:#f5a300}
+/* 세로로 든 휴대폰·태블릿에서는 화면을 옆으로 돌려 늘 가로로 보여 준다 */
+:root.turn{--st:env(safe-area-inset-right,0px);--sr:env(safe-area-inset-bottom,0px);--sb:env(safe-area-inset-left,0px);--sl:env(safe-area-inset-top,0px)}
+main{position:fixed;left:0;top:0;width:var(--W,100%);height:var(--H,100%);transform-origin:0 0;container-type:size}
+:root.turn main{transform:translateX(var(--H)) rotate(90deg)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overscroll-behavior:none}
-#c{padding-left:max(var(--gap),env(safe-area-inset-left,0px))!important}#v{padding-right:max(var(--gap),env(safe-area-inset-right,0px))!important}main{padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:#fff;color:var(--ink);font:900 16px/1 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid var(--ink);outline-offset:-4px}
 svg{display:block;overflow:visible}
 .j{fill:none;stroke:currentColor;stroke-width:calc(18px/var(--k,1));stroke-linejoin:miter}
-.c{color:var(--red)}.v{color:var(--blue)}.f{color:var(--amb)}.ink{color:var(--ink)}
-main{height:100%;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,25fr) minmax(0,50fr) minmax(0,25fr)}
+.c{color:var(--rl)}.v{color:var(--bl)}.f{color:var(--yl)}.ink{color:var(--ink)}
+main{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,25fr) minmax(0,50fr) minmax(0,25fr)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* 화면 방향과 크기를 먼저 정해 둔다 */
+{
+  const h=document.documentElement,touch=matchMedia('(pointer:coarse)');
+  const lay=()=>{
+    const w=innerWidth,v=innerHeight,turn=touch.matches&&v>w,W=turn?v:w,H=turn?w:v;
+    h.classList.toggle('turn',turn);h.classList.toggle('low',W>H&&H<=520);
+    h.style.setProperty('--W',W+'px');h.style.setProperty('--H',H+'px');
+  };
+  const skin=()=>{h.classList.remove('p1','p2','p3');if(/^#p[123]$/.test(location.hash))h.classList.add(location.hash.slice(1))};
+  lay();skin();addEventListener('resize',lay);addEventListener('hashchange',skin);
+}
+</script>
 </head>
 <body>
 <main>
@@ -36,8 +58,8 @@ main{height:100%;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,25fr) mi
 #bar{display:flex;gap:10px;justify-content:center;align-items:center}
 #clr{width:48px;height:48px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
 #clr svg{width:20px;height:20px}
-#ok{height:64px;flex:0 1 200px;border-radius:30px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
-#ok svg{width:22px;height:26px}#ok svg+svg{width:36px;height:34px}
+#ok{height:48px;flex:0 0 92px;border-radius:24px;background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px}
+#ok svg{width:15px;height:17px}#ok svg+svg{width:27px;height:25px}
 #ok:active,#clr:active{transform:scale(.94)}
 #ok.off,#clr.off{opacity:.22}
 #msg{font-size:14px;line-height:1.4;margin:0;text-align:center}#msg:empty{display:none}
@@ -51,17 +73,15 @@ main{height:100%;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,25fr) mi
 </section>
 <style>
 .keys{display:grid;gap:var(--gap);padding:var(--gap)}
-.keys button{border-radius:clamp(12px,2.4vmin,24px);background:rgb(0 0 0/.1);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;transition:transform .12s}
+.keys button{border-radius:clamp(12px,2.4cqmin,24px);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;transition:transform .12s}
 .keys button:active{transform:scale(.92)}
-.keys .on{background:#fff}
 .keys svg{width:min(68%,60px);height:min(68%,60px)}
 #c,#v{color:#fff;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr)}
-#c{grid-area:1/1;background:var(--red)}#c .on{color:var(--red)}
-#v{grid-area:1/3;background:var(--blue)}#v .on{color:var(--blue)}
-#f{grid-area:2/1/3/-1;background:var(--yel);grid-template-columns:repeat(7,1fr);grid-auto-rows:clamp(40px,6.6vh,64px);padding-bottom:max(var(--gap),env(safe-area-inset-bottom,0px))}
-#f button{background:#ffce00}#f .on{background:#fff;color:var(--amb)}#f.off button,#c.off button{opacity:.3}
-@media(orientation:landscape) and (max-height:520px){
-#c{grid-template-columns:repeat(4,1fr)}#v{grid-template-columns:repeat(3,1fr)}#f{grid-template-columns:repeat(14,1fr);grid-auto-rows:46px}#clr,#ok{height:44px}#clr{width:44px}#mid{padding:6px}}
+#c{grid-area:1/1;background:var(--rp);padding-left:max(var(--gap),var(--sl))}#c button{background:var(--rt);color:var(--rk)}#c .on{background:var(--ro);color:var(--rok)}
+#v{grid-area:1/3;background:var(--bp);padding-right:max(var(--gap),var(--sr))}#v button{background:var(--bt);color:var(--bk)}#v .on{background:var(--bo);color:var(--bok)}
+#f{grid-area:2/1/3/-1;background:var(--yp);grid-template-columns:repeat(7,1fr);grid-auto-rows:clamp(40px,6.6cqh,64px);padding-bottom:max(var(--gap),var(--sb))}
+#f button{background:var(--yt);color:var(--yk)}#f .on{background:var(--yo);color:var(--yok)}#f.off button,#c.off button{opacity:.3}
+.low #c{grid-template-columns:repeat(4,1fr)}.low #v{grid-template-columns:repeat(3,1fr)}.low #f{grid-template-columns:repeat(14,1fr);grid-auto-rows:46px}.low #clr,.low #ok{height:44px}.low #clr{width:44px}.low #mid{padding:6px}
 </style>
 <section class="keys" id="c" aria-label="자음"></section>
 <section class="keys" id="v" aria-label="모음"></section>
@@ -1709,7 +1729,7 @@ async function play(steps){
 }
 
 /* 상태: W 는 쓴 글자들, read 는 재생을 눌러 합쳐졌는지 */
-let run=0,timers=[],playing=[],W=[{c:11,v:4,f:null},{c:14,v:9,f:null}],read=false;
+let run=0,timers=[],playing=[],W=[],read=false;
 const last=()=>W[W.length-1],ready=()=>W.length>0&&W.every(full);
 const packed=()=>!read&&W.length==MAX&&full(last()); // 세 글자가 다 찼다
 const cons=(d,i,n)=>`<button data-i="${i}" aria-label="${n}"><svg viewBox="0 0 100 100"><path class="j" d="${d}"/></svg></button>`;
