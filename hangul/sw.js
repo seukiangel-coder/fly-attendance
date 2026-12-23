@@ -1,5 +1,5 @@
 // 한 번 연 뒤에는 인터넷 없이도 열린다. 앱을 고치면 아래 번호가 바뀌고, 그때 새 파일을 받는다.
-const NAME='sori-block-540fa3d6',FILES=['./','manifest.json','icon.png'];
+const NAME='sori-block-fa58b688',FILES=['./','manifest.json','icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('sori-block-')&&n!==NAME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

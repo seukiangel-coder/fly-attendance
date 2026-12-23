@@ -1,6 +1,6 @@
 {
- "name": "가나다 소리 블록",
- "short_name": "소리 블록",
+ "name": "한글소리정복",
+ "short_name": "한글소리정복",
  "description": "자음과 모음을 눌러 글자를 만들고 소리로 듣는 한글 떼기 앱",
  "lang": "ko",
  "start_url": "./",

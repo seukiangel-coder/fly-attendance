@@ -2,22 +2,18 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>가나다 소리 블록</title>
+<title>한글소리정복</title>
 <meta name="claude:search" content="3~5세를 위한 한글 떼기 앱. 왼쪽 자음, 오른쪽 모음, 아래 받침을 눌러 세 글자까지 낱말을 쓰고 재생 버튼을 누르면, 자음과 모음 소리를 합쳐 글자와 낱말을 세 번씩 읽어 준다. 합쳐진 글자는 한 가지 색이 된다. 빨강, 파랑, 노랑 판의 단순한 화면. Hangul phonics, Korean alphabet learning app for kids.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="소리 블록">
+<meta name="apple-mobile-web-app-title" content="한글소리정복">
 <style>
 :root{color-scheme:light;--ink:#17181c;--soft:#ececee;--gap:clamp(4px,1cqmin,10px);--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
 /* 색: 판(p) 버튼(t) 버튼 글자(k) 눌린 버튼(o) 눌린 글자(ok) 쓴 글자(l). r 자음, b 모음, y 받침 */
 :root{--rp:#e5391f;--rt:#ce331c;--rk:#fff;--ro:#fff;--rok:#e5391f;--rl:#e5391f;--bp:#1b5be0;--bt:#1852ca;--bk:#fff;--bo:#fff;--bok:#1b5be0;--bl:#1b5be0;--yp:#ffe100;--yt:#ffce00;--yk:#17181c;--yo:#fff;--yok:#f5a300;--yl:#f5a300}
-/* 파스텔 미리보기: 주소 끝에 #p1 #p2 #p3 */
-:root.p1{--rp:#ffd3d6;--rt:#ffbcc2;--rk:#b3283f;--ro:#e8566c;--rok:#fff;--rl:#e8566c;--bp:#cfe3ff;--bt:#b4d2ff;--bk:#2350a8;--bo:#4f86e0;--bok:#fff;--bl:#4f86e0;--yp:#fff3b0;--yt:#ffe884;--yk:#7a5a00;--yo:#f0b400;--yok:#fff;--yl:#f0b400}
-:root.p2{--rp:#ffb5a3;--rt:#ffa08b;--rk:#17181c;--ro:#fff;--rok:#17181c;--rl:#ff8268;--bp:#a8d5f7;--bt:#8fc7f2;--bk:#17181c;--bo:#fff;--bok:#17181c;--bl:#4fa6e8;--yp:#ffea85;--yt:#ffdf55;--yk:#17181c;--yo:#fff;--yok:#17181c;--yl:#f2b600}
-:root.p3{--rp:#ffc2bb;--rt:#fff;--rk:#e5391f;--ro:#e5391f;--rok:#fff;--rl:#e5391f;--bp:#b9d3ff;--bt:#fff;--bk:#1b5be0;--bo:#1b5be0;--bok:#fff;--bl:#1b5be0;--yp:#ffee8c;--yt:#fff;--yk:#17181c;--yo:#f5a300;--yok:#fff;--yl:#f5a300}
 /* 세로로 든 휴대폰·태블릿에서는 화면을 옆으로 돌려 늘 가로로 보여 준다 */
 :root.turn{--st:env(safe-area-inset-right,0px);--sr:env(safe-area-inset-bottom,0px);--sb:env(safe-area-inset-left,0px);--sl:env(safe-area-inset-top,0px)}
 main{position:fixed;left:0;top:0;width:var(--W,100%);height:var(--H,100%);transform-origin:0 0;container-type:size}
@@ -42,8 +38,7 @@ main{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,25fr) minmax(0,50fr)
     h.classList.toggle('turn',turn);h.classList.toggle('low',W>H&&H<=520);
     h.style.setProperty('--W',W+'px');h.style.setProperty('--H',H+'px');
   };
-  const skin=()=>{h.classList.remove('p1','p2','p3');if(/^#p[123]$/.test(location.hash))h.classList.add(location.hash.slice(1))};
-  lay();skin();addEventListener('resize',lay);addEventListener('hashchange',skin);
+  lay();addEventListener('resize',lay);
 }
 </script>
 </head>
